@@ -1,4 +1,7 @@
-import 'dart:ui';
+import '../../shared/widgets/adaptive_scaffold.dart';
+import '../../features/places/data/places_repository.dart';
+import '../../features/places/presentation/controllers/places_controller.dart';
+import '../../features/places/presentation/screens/places_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:transconnect_customer_app/app/session/customer_session_controller.dart';
 import 'package:transconnect_customer_app/features/auth/presentation/screens/auth_screen.dart';
@@ -7,6 +10,9 @@ import 'package:transconnect_customer_app/features/orders/presentation/screens/o
 import 'package:transconnect_customer_app/features/account/presentation/screens/account_screen.dart';
 import 'package:transconnect_customer_app/shared/widgets/brand.dart';
 import 'package:transconnect_customer_app/shared/widgets/notice.dart';
+import 'package:transconnect_customer_app/features/locations/data/locations_repository.dart';
+import 'package:transconnect_customer_app/features/locations/presentation/controllers/locations_controller.dart';
+import 'package:transconnect_customer_app/features/locations/presentation/screens/addresses_screen.dart';
 
 class CustomerShell extends StatefulWidget {
   final CustomerSessionController api;
@@ -19,6 +25,7 @@ class _CustomerShellState extends State<CustomerShell> {
   bool starting = true, loading = false;
   String? error;
   int tab = 0;
+  late final places = PlacesController(PlacesRepository(widget.api.session));
   @override
   void initState() {
     super.initState();
@@ -28,6 +35,7 @@ class _CustomerShellState extends State<CustomerShell> {
 
   @override
   void dispose() {
+    places.dispose();
     widget.api.removeListener(changed);
     super.dispose();
   }
@@ -98,6 +106,21 @@ class _CustomerShellState extends State<CustomerShell> {
     }
   }
 
+  Future<void> openAddresses() async {
+    final controller = LocationsController(
+      LocationsRepository(widget.api.session),
+    );
+    try {
+      await Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => AddressesScreen(controller: controller),
+        ),
+      );
+    } finally {
+      controller.dispose();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final api = widget.api;
@@ -105,11 +128,31 @@ class _CustomerShellState extends State<CustomerShell> {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
     if (!api.signedIn) return AuthScreen(api: api, initialMessage: error);
-    return Scaffold(
+    return AdaptiveScaffold(
+      selectedIndex: tab,
+      onSelected: (value) => setState(() => tab = value),
+      destinations: const [
+        NavigationDestination(
+          icon: Icon(Icons.travel_explore),
+          label: 'Địa điểm',
+        ),
+        NavigationDestination(
+          icon: Icon(Icons.home_outlined),
+          label: 'Khám phá',
+        ),
+        NavigationDestination(
+          icon: Icon(Icons.receipt_long_outlined),
+          label: 'Đơn của tôi',
+        ),
+        NavigationDestination(
+          icon: Icon(Icons.person_outline),
+          label: 'Tài khoản',
+        ),
+      ],
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 640),
+            constraints: const BoxConstraints(maxWidth: 760),
             child: RefreshIndicator(
               onRefresh: reload,
               child: ListView(
@@ -139,45 +182,26 @@ class _CustomerShellState extends State<CustomerShell> {
                       'Chưa tải được tài khoản. Hãy kiểm tra kết nối và thử lại.',
                     ),
                   if (tab == 0)
-                    HomeScreen(
-                      api: api,
-                      onOpenAccount: () => setState(() => tab = 2),
+                    PlacesScreen(
+                      controller: places,
+                      onOpenAddresses: openAddresses,
                     )
                   else if (tab == 1)
+                    HomeScreen(
+                      api: api,
+                      onOpenAccount: () => setState(() => tab = 3),
+                    )
+                  else if (tab == 2)
                     const OrdersScreen()
-                  else
+                  else ...[
+                    TextButton.icon(
+                      onPressed: openAddresses,
+                      icon: const Icon(Icons.location_on_outlined),
+                      label: const Text('Địa chỉ đã lưu'),
+                    ),
                     AccountScreen(api: api, onLogout: logout),
+                  ],
                   const SizedBox(height: 24),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(32),
-            child: BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
-              child: NavigationBar(
-                backgroundColor: Colors.white.withValues(alpha: .9),
-                selectedIndex: tab,
-                onDestinationSelected: (v) => setState(() => tab = v),
-                destinations: const [
-                  NavigationDestination(
-                    icon: Icon(Icons.home_outlined),
-                    label: 'Trang chủ',
-                  ),
-                  NavigationDestination(
-                    icon: Icon(Icons.receipt_long_outlined),
-                    label: 'Đơn của tôi',
-                  ),
-                  NavigationDestination(
-                    icon: Icon(Icons.person_outline),
-                    label: 'Tài khoản',
-                  ),
                 ],
               ),
             ),

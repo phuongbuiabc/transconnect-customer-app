@@ -31,23 +31,12 @@ class AccountScreen extends StatelessWidget {
               style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 16),
-            const Text(
-              'EMAIL',
-              style: TextStyle(
-                fontSize: 11,
-                letterSpacing: 1,
-                color: Color(0xFF636366),
-              ),
-            ),
+            Text('Email', style: Theme.of(context).textTheme.labelLarge),
             SelectableText(api.user?.email ?? ''),
             const SizedBox(height: 16),
-            const Text(
-              'SỐ ĐIỆN THOẠI',
-              style: TextStyle(
-                fontSize: 11,
-                letterSpacing: 1,
-                color: Color(0xFF636366),
-              ),
+            Text(
+              'Số điện thoại',
+              style: Theme.of(context).textTheme.labelLarge,
             ),
             Text(api.user?.phoneNumber ?? 'Chưa cung cấp'),
             const SizedBox(height: 16),

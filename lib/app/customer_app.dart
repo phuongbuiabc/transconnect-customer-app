@@ -15,6 +15,8 @@ class CustomerApp extends StatelessWidget {
     supportedLocales: const [Locale('vi')],
     localizationsDelegates: GlobalMaterialLocalizations.delegates,
     theme: buildAppTheme(),
+    darkTheme: buildAppTheme(brightness: Brightness.dark),
+    themeMode: ThemeMode.system,
     home: CustomerShell(api: api),
   );
 }

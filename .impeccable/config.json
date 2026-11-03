@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/pick.html"
+        ],
+        "createdAt": "2026-11-01T15:45:26.040Z",
+        "reason": "Agent review: fixed-viewport decision fixture; secondary rows are 64px tall and vertically center their text, providing visible inset despite zero wrapper padding. Flutter production UI is separate."
+      }
+    ]
+  }
+}

@@ -32,7 +32,7 @@ void main() {
     addTearDown(api.dispose);
     await tester.pumpWidget(CustomerApp(api: api));
     await tester.pumpAndSettle();
-    expect(find.text('Trang chủ'), findsOneWidget);
+    expect(find.text('Bạn muốn đến đâu?'), findsOneWidget);
     expect(tester.takeException(), isNull);
     await tester.tap(find.text('Đơn của tôi'));
     await tester.pumpAndSettle();

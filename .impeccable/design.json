@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-01T15:28:39.249229+00:00",
+  "title": "Design System: VieGo Customer",
+  "extensions": {
+    "colorMeta": {
+      "crimson": {
+        "role": "primary",
+        "displayName": "Transport crimson (ramp is synthetic panel metadata, not app tokens)",
+        "tonalRamp": [
+          "oklch(15% .04 25)",
+          "oklch(25% .10 25)",
+          "oklch(35% .14 25)",
+          "oklch(45% .18 25)",
+          "oklch(58% .21 25)",
+          "oklch(70% .15 25)",
+          "oklch(83% .08 25)",
+          "oklch(95% .02 25)"
+        ]
+      },
+      "brand-gold": {
+        "role": "brand-accent",
+        "displayName": "Route gold (ramp is synthetic panel metadata, not app tokens)",
+        "tonalRamp": [
+          "oklch(15% .03 85)",
+          "oklch(25% .05 85)",
+          "oklch(35% .08 85)",
+          "oklch(45% .10 85)",
+          "oklch(58% .12 85)",
+          "oklch(70% .14 85)",
+          "oklch(83% .14 85)",
+          "oklch(95% .04 85)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline-medium": {
+        "displayName": "Headline Medium",
+        "purpose": "Native Material role or evidenced local override. Values in DESIGN.md are baseline sp; panel pixels are illustrative."
+      },
+      "search-heading": {
+        "displayName": "Search Heading",
+        "purpose": "Native Material role or evidenced local override. Values in DESIGN.md are baseline sp; panel pixels are illustrative."
+      },
+      "auth-heading": {
+        "displayName": "Auth Heading",
+        "purpose": "Native Material role or evidenced local override. Values in DESIGN.md are baseline sp; panel pixels are illustrative."
+      },
+      "title-large": {
+        "displayName": "Title Large",
+        "purpose": "Native Material role or evidenced local override. Values in DESIGN.md are baseline sp; panel pixels are illustrative."
+      },
+      "title-medium": {
+        "displayName": "Title Medium",
+        "purpose": "Native Material role or evidenced local override. Values in DESIGN.md are baseline sp; panel pixels are illustrative."
+      },
+      "body-large": {
+        "displayName": "Body Large",
+        "purpose": "Native Material role or evidenced local override. Values in DESIGN.md are baseline sp; panel pixels are illustrative."
+      },
+      "body-medium": {
+        "displayName": "Body Medium",
+        "purpose": "Native Material role or evidenced local override. Values in DESIGN.md are baseline sp; panel pixels are illustrative."
+      },
+      "label-large": {
+        "displayName": "Label Large",
+        "purpose": "Native Material role or evidenced local override. Values in DESIGN.md are baseline sp; panel pixels are illustrative."
+      },
+      "label-medium": {
+        "displayName": "Label Medium",
+        "purpose": "Native Material role or evidenced local override. Values in DESIGN.md are baseline sp; panel pixels are illustrative."
+      }
+    },
+    "shadows": [],
+    "motion": [],
+    "breakpoints": [
+      {
+        "name": "expanded-navigation",
+        "value": "720dp"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Filled action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Illustrative light-theme translation of FilledButton; Flutter owns native state layers and text scaling.",
+      "html": "<button class=\"ds-button\">Tìm địa điểm</button>",
+      "css": ".ds-button{font:500 14px/1.43 Roboto,sans-serif;min-width:48px;min-height:52px;border:0;border-radius:12px;padding:0 24px;background:#D3171E;color:#fff;cursor:pointer}.ds-button:hover{background:color-mix(in srgb,#D3171E 92%,#fff)}.ds-button:focus-visible{outline:2px solid #202329;outline-offset:3px}.ds-button:active{background:color-mix(in srgb,#D3171E 88%,#fff)}.ds-button:disabled{background:#EEF0F3;color:#545A65;cursor:default}"
+    },
+    {
+      "name": "Outlined action",
+      "kind": "button",
+      "refersTo": "button-outlined",
+      "description": "Illustrative OutlinedButton; actual outline/state colors are Material-derived.",
+      "html": "<button class=\"ds-outlined\">Google Maps</button>",
+      "css": ".ds-outlined{font:500 14px/1.43 Roboto,sans-serif;min-height:48px;min-width:48px;padding:0 24px;border:1px solid #545A65;border-radius:12px;background:transparent;color:#D3171E}.ds-outlined:hover,.ds-outlined:active{background:#F5F6F8}.ds-outlined:focus-visible{outline:2px solid #D3171E;outline-offset:3px}"
+    },
+    {
+      "name": "Tonal map action",
+      "kind": "button",
+      "refersTo": "button-tonal",
+      "description": "Illustrative neutral tonal directions action.",
+      "html": "<button class=\"ds-tonal\">Chỉ đường</button>",
+      "css": ".ds-tonal{font:500 14px/1.43 Roboto,sans-serif;min-height:52px;min-width:48px;padding:0 24px;border:0;border-radius:12px;background:#F5F6F8;color:#202329}.ds-tonal:hover,.ds-tonal:active{background:#E8EBF0}.ds-tonal:focus-visible{outline:2px solid #D3171E;outline-offset:3px}"
+    },
+    {
+      "name": "Labeled field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Illustrative label and field; native OutlineInputBorder animates and lays out its own floating label.",
+      "html": "<label class=\"ds-field\">Tên hoặc địa chỉ<input placeholder=\"Ví dụ: Bến xe Miền Đông\"></label>",
+      "css": ".ds-field{display:grid;gap:8px;font:400 14px/1.43 Roboto,sans-serif;color:#202329}.ds-field input{font:400 16px/1.5 Roboto,sans-serif;background:#fff;color:#202329;padding:16px;border:1px solid #545A65;border-radius:12px}.ds-field input::placeholder{color:#545A65}.ds-field input:hover{border-color:#202329}.ds-field input:focus-visible{outline:2px solid #D3171E;outline-offset:-2px}"
+    },
+    {
+      "name": "Shared panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Illustrative Panel with tonal fill and outline; no custom shadow.",
+      "html": "<section class=\"ds-panel\"><strong>Thông tin tài khoản</strong><p>Email đã xác thực</p></section>",
+      "css": ".ds-panel{font:400 14px/1.43 Roboto,sans-serif;background:#F5F6F8;color:#202329;padding:20px;border:1px solid #D7DAE0;border-radius:16px}.ds-panel strong{font-size:16px;font-weight:500}.ds-panel p{margin:16px 0 0}"
+    },
+    {
+      "name": "Compact navigation selection",
+      "kind": "nav",
+      "refersTo": "navigation-bar",
+      "description": "Illustrative selected destination only; native NavigationBar and Rail own their complete metrics and accessibility.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Điều hướng\"><button aria-current=\"page\"><span><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"10\" r=\"3\"/><path d=\"M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 0 1 14 0Z\"/></svg></span>Địa điểm</button></nav>",
+      "css": ".ds-nav{min-height:80px;background:#fff;display:flex;align-items:center}.ds-nav button{display:grid;justify-items:center;gap:4px;min-width:80px;min-height:64px;background:transparent;border:0;color:#202329;font:500 12px/1.33 Roboto,sans-serif}.ds-nav span{display:grid;place-items:center;background:#D3171E;color:#fff;border-radius:30px;width:64px;height:32px}.ds-nav button:hover span,.ds-nav button:active span{background:color-mix(in srgb,#D3171E 92%,#fff)}.ds-nav button:focus-visible{outline:2px solid #202329;outline-offset:2px}"
+    },
+    {
+      "name": "Verification chip",
+      "kind": "chip",
+      "description": "Illustrative informational Material Chip; no app-authored chip geometry or state colors are frozen as tokens.",
+      "html": "<span class=\"ds-chip\">Email đã xác thực</span>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;min-height:32px;padding:0 8px;border:1px solid #545A65;border-radius:8px;color:#202329;background:#fff;font:500 14px/1.43 Roboto,sans-serif}"
+    },
+    {
+      "name": "Location result",
+      "kind": "custom",
+      "refersTo": "result-row",
+      "description": "Illustrative result row with name/address continuity; real Flutter ListTile supplies touch semantics.",
+      "html": "<button class=\"ds-result\"><strong>Địa điểm VieGo</strong><span>Địa chỉ của điểm đã chọn</span></button>",
+      "css": ".ds-result{display:grid;gap:6px;width:100%;text-align:left;min-height:48px;padding:10px 0;border:0;border-bottom:1px solid #D7DAE0;background:#fff;color:#202329;font:400 14px/1.43 Roboto,sans-serif}.ds-result strong{font:500 16px/1.5 Roboto,sans-serif;letter-spacing:.15px}.ds-result:hover,.ds-result:active{background:#F5F6F8}.ds-result:focus-visible{outline:2px solid #D3171E;outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Điểm đến dẫn lối",
+    "overview": "VieGo Customer uses the confirmed “Điểm đến dẫn lối” world: neutral white and graphite, crimson actions, a small gold route symbol, and native Material 3 structure. The feel is direct and readable, with clear task titles and flat, separated content. Brand expression lives inside Android controls rather than replacing their behavior.\n\nThis is a scan of the finished Flutter source, not a web style guide. Dimensions below use logical dp; type uses baseline sp and follows the system text scaler. The YAML preserves native units. HTML/CSS in the companion sidecar is a portable, illustrative panel translation only; it does not reproduce Flutter rendering, navigation, focus, or accessibility behavior.",
+    "keyCharacteristics": [
+      "Native Material 3 components and system light/dark themes.",
+      "Neutral working surfaces with crimson action and selection.",
+      "Readable rows, explicit field labels, generous task separation."
+    ],
+    "rules": [
+      {
+        "name": "Neutral Working Surface",
+        "body": "Use the explicit neutral surface roles in both themes; gold belongs to the brand route symbol, not to the selected navigation indicator.",
+        "section": "colors"
+      },
+      {
+        "name": "Native Type Roles",
+        "body": "Use the inherited Material roles for work content and preserve system text scaling. Existing brand lettering and auth titles are local exceptions, not a new display-font system.",
+        "section": "typography"
+      },
+      {
+        "name": "Flat at Rest",
+        "body": "Shared panels use a tonal fill and one outline, with no authored shadow. Keep standard Material elevation for native overlays.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use Theme.of(context).colorScheme for new working surfaces and text.",
+      "Do use Material navigation bar below 720dp and a navigation rail from 720dp.",
+      "Do keep field labels, loading, empty and retry states visible in their task context.",
+      "Do preserve native SafeArea, scrolling, system Back and system text scaling.",
+      "Do use Material Icons and action labels from the Vietnamese product vocabulary."
+    ],
+    "donts": [
+      "Don't turn gold into a navigation-selection or page-background color.",
+      "Don't promote local legacy hardcoded status fills or isolated text overrides into new theme rules.",
+      "Don't replace result rows with decorative cards or add marketing eyebrows above task headings.",
+      "Don't treat panel HTML previews or fixture screenshots as native production or live-provider certification."
+    ]
+  }
+}

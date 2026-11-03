@@ -4,18 +4,18 @@ import 'package:transconnect_customer_app/shared/theme/app_theme.dart';
 class Brand extends StatelessWidget {
   const Brand({super.key});
   @override
-  Widget build(BuildContext context) => const Row(
+  Widget build(BuildContext context) => Row(
     mainAxisSize: MainAxisSize.min,
     children: [
-      CircleAvatar(
+      const CircleAvatar(
         backgroundColor: red,
         child: Icon(Icons.route, color: gold),
       ),
-      SizedBox(width: 10),
+      const SizedBox(width: 10),
       Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
+          const Text(
             'VIEGO',
             style: TextStyle(
               fontSize: 23,
@@ -25,7 +25,9 @@ class Brand extends StatelessWidget {
           ),
           Text(
             'Hành trình Việt',
-            style: TextStyle(fontSize: 11, color: Color(0xFF636366)),
+            style: Theme.of(context).textTheme.labelMedium?.copyWith(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
           ),
         ],
       ),

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:transconnect_customer_app/shared/theme/app_theme.dart';
 import 'package:transconnect_customer_app/shared/widgets/panel.dart';
 import 'package:transconnect_customer_app/features/home/presentation/widgets/service_card.dart';
 import 'package:transconnect_customer_app/features/auth/presentation/controllers/auth_controller.dart';
@@ -17,37 +16,7 @@ class HomeScreen extends StatelessWidget {
         style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
       ),
       const SizedBox(height: 16),
-      Container(
-        padding: const EdgeInsets.all(24),
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            colors: [Color(0xFFE52027), Color(0xFFC01218)],
-          ),
-          borderRadius: BorderRadius.circular(28),
-        ),
-        child: const Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(Icons.explore_outlined, color: gold, size: 44),
-            SizedBox(height: 24),
-            Text(
-              'Kết nối những\nhành trình Việt',
-              style: TextStyle(
-                fontSize: 28,
-                height: 1.2,
-                color: Colors.white,
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-            SizedBox(height: 12),
-            Text(
-              'Khám phá định hướng dịch vụ VIEGO, đồng hành cùng bạn trên mỗi chặng đường.',
-              style: TextStyle(color: Colors.white, height: 1.5),
-            ),
-          ],
-        ),
-      ),
-      const SizedBox(height: 24),
+      const SizedBox(height: 8),
       const Text(
         'Khám phá dịch vụ',
         style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
@@ -55,7 +24,7 @@ class HomeScreen extends StatelessWidget {
       const SizedBox(height: 8),
       const Text(
         'Các dịch vụ đang được phát triển. Hiện chưa mở đặt chuyến.',
-        style: TextStyle(height: 1.5, color: Color(0xFF636366)),
+        style: TextStyle(height: 1.5),
       ),
       const SizedBox(height: 16),
       const ServiceCard(
