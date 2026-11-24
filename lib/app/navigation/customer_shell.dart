@@ -6,7 +6,12 @@ import 'package:flutter/material.dart';
 import 'package:transconnect_customer_app/app/session/customer_session_controller.dart';
 import 'package:transconnect_customer_app/features/auth/presentation/screens/auth_screen.dart';
 import 'package:transconnect_customer_app/features/home/presentation/screens/home_screen.dart';
-import 'package:transconnect_customer_app/features/orders/presentation/screens/orders_screen.dart';
+import '../../features/booking/data/booking_repository.dart';
+import '../../features/booking/models/booking_models.dart';
+import '../../features/booking/presentation/controllers/my_bookings_controller.dart';
+import '../../features/booking/presentation/screens/booking_detail_screen.dart';
+import '../../features/booking/presentation/screens/my_bookings_screen.dart';
+import '../../features/booking/presentation/screens/trip_search_screen.dart';
 import 'package:transconnect_customer_app/features/account/presentation/screens/account_screen.dart';
 import 'package:transconnect_customer_app/shared/widgets/brand.dart';
 import 'package:transconnect_customer_app/shared/widgets/notice.dart';
@@ -25,7 +30,10 @@ class _CustomerShellState extends State<CustomerShell> {
   bool starting = true, loading = false;
   String? error;
   int tab = 0;
-  late final places = PlacesController(PlacesRepository(widget.api.session));
+  late final placesRepository = PlacesRepository(widget.api.session);
+  late final places = PlacesController(placesRepository);
+  late final bookingRepository = BookingRepository(widget.api.session);
+  late final bookings = MyBookingsController(bookingRepository);
   @override
   void initState() {
     super.initState();
@@ -36,6 +44,7 @@ class _CustomerShellState extends State<CustomerShell> {
   @override
   void dispose() {
     places.dispose();
+    bookings.dispose();
     widget.api.removeListener(changed);
     super.dispose();
   }
@@ -106,6 +115,38 @@ class _CustomerShellState extends State<CustomerShell> {
     }
   }
 
+  Future<void> openBooking(Booking booking) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => BookingDetailScreen(
+          repository: bookingRepository,
+          code: booking.code,
+          initial: booking,
+        ),
+      ),
+    );
+    if (mounted) bookings.load();
+  }
+
+  Future<void> findTrips() async {
+    final user = widget.api.user;
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => TripSearchScreen(
+          repository: bookingRepository,
+          places: placesRepository,
+          contactName: user?.fullName ?? '',
+          contactPhone: user?.phoneNumber,
+          onBooked: (booking) {
+            setState(() => tab = 2);
+            openBooking(booking);
+          },
+        ),
+      ),
+    );
+    if (mounted && tab == 2) bookings.load();
+  }
+
   Future<void> openAddresses() async {
     final controller = LocationsController(
       LocationsRepository(widget.api.session),
@@ -141,8 +182,8 @@ class _CustomerShellState extends State<CustomerShell> {
           label: 'Khám phá',
         ),
         NavigationDestination(
-          icon: Icon(Icons.receipt_long_outlined),
-          label: 'Đơn của tôi',
+          icon: Icon(Icons.confirmation_number_outlined),
+          label: 'Vé của tôi',
         ),
         NavigationDestination(
           icon: Icon(Icons.person_outline),
@@ -190,9 +231,14 @@ class _CustomerShellState extends State<CustomerShell> {
                     HomeScreen(
                       api: api,
                       onOpenAccount: () => setState(() => tab = 3),
+                      onFindTrips: findTrips,
                     )
                   else if (tab == 2)
-                    const OrdersScreen()
+                    MyBookingsScreen(
+                      controller: bookings,
+                      onFindTrips: findTrips,
+                      onOpen: openBooking,
+                    )
                   else ...[
                     TextButton.icon(
                       onPressed: openAddresses,

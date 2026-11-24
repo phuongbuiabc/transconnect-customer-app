@@ -6,7 +6,13 @@ import 'package:transconnect_customer_app/features/auth/presentation/controllers
 class HomeScreen extends StatelessWidget {
   final AuthController api;
   final VoidCallback onOpenAccount;
-  const HomeScreen({super.key, required this.api, required this.onOpenAccount});
+  final VoidCallback? onFindTrips;
+  const HomeScreen({
+    super.key,
+    required this.api,
+    required this.onOpenAccount,
+    this.onFindTrips,
+  });
   @override
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -23,15 +29,17 @@ class HomeScreen extends StatelessWidget {
       ),
       const SizedBox(height: 8),
       const Text(
-        'Các dịch vụ đang được phát triển. Hiện chưa mở đặt chuyến.',
+        'Đặt vé xe khách tuyến cố định đã mở. Các dịch vụ khác đang phát triển.',
         style: TextStyle(height: 1.5),
       ),
       const SizedBox(height: 16),
-      const ServiceCard(
+      ServiceCard(
         icon: Icons.directions_bus_outlined,
         title: 'Xe khách',
         description:
-            'Kết nối hành khách trên các tuyến cố định và hành trình liên tuyến.',
+            'Tìm chuyến theo điểm đón, điểm xuống và đặt chỗ trên tuyến cố định.',
+        status: 'Đã mở đặt vé',
+        onTap: onFindTrips,
       ),
       const ServiceCard(
         icon: Icons.local_shipping_outlined,

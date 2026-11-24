@@ -25,8 +25,15 @@ void main() {
       baseUrl: 'https://example.test',
       store: MemoryStore()..value = jsonEncode(data),
       client: MockClient(
-        (_) async =>
-            http.Response(jsonEncode({'succeeded': true, 'data': data}), 200),
+        (request) async => http.Response(
+          jsonEncode({
+            'succeeded': true,
+            'data': request.url.path.endsWith('/bookings/me')
+                ? <Object?>[]
+                : data,
+          }),
+          200,
+        ),
       ),
     );
     addTearDown(api.dispose);
@@ -34,9 +41,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Bạn muốn đến đâu?'), findsOneWidget);
     expect(tester.takeException(), isNull);
-    await tester.tap(find.text('Đơn của tôi'));
+    await tester.tap(find.text('Vé của tôi'));
     await tester.pumpAndSettle();
-    expect(find.text('Đặt chuyến chưa mở'), findsOneWidget);
+    expect(find.text('Tìm chuyến xe khách'), findsOneWidget);
+    expect(find.text('Bạn chưa có đặt chỗ nào.'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
   testWidgets('unauthenticated app presents customer registration', (
