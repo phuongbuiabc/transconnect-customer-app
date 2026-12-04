@@ -13,6 +13,10 @@ class TripSearchScreen extends StatefulWidget {
   final String contactName;
   final String? contactPhone;
   final void Function(Booking booking) onBooked;
+
+  /// Giá trị điền sẵn từ ô tìm nhanh ở trang chủ; đủ hai điểm thì tìm ngay.
+  final TransportPlace? initialFrom, initialTo;
+  final DateTime? initialDay;
   const TripSearchScreen({
     super.key,
     required this.repository,
@@ -20,14 +24,17 @@ class TripSearchScreen extends StatefulWidget {
     required this.contactName,
     required this.contactPhone,
     required this.onBooked,
+    this.initialFrom,
+    this.initialTo,
+    this.initialDay,
   });
   @override
   State<TripSearchScreen> createState() => _TripSearchScreenState();
 }
 
 class _TripSearchScreenState extends State<TripSearchScreen> {
-  TransportPlace? from, to;
-  late DateTime day = toVietnam(DateTime.now().toUtc());
+  late TransportPlace? from = widget.initialFrom, to = widget.initialTo;
+  late DateTime day = widget.initialDay ?? toVietnam(DateTime.now().toUtc());
   List<TripOffer>? results;
   String? error;
   bool loading = false;
@@ -35,15 +42,21 @@ class _TripSearchScreenState extends State<TripSearchScreen> {
 
   DateTime get today => toVietnam(DateTime.now().toUtc());
 
+  @override
+  void initState() {
+    super.initState();
+    if (from != null && to != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) search();
+      });
+    }
+  }
+
   Future<void> pick(bool isFrom) async {
-    final place = await showModalBottomSheet<TransportPlace>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (_) => _PlacePicker(
-        places: widget.places,
-        title: isFrom ? 'Điểm đón' : 'Điểm xuống',
-      ),
+    final place = await pickTransportPlace(
+      context,
+      widget.places,
+      isFrom ? 'Điểm đón' : 'Điểm xuống',
     );
     if (place == null || !mounted) return;
     setState(() {
@@ -321,6 +334,18 @@ class _OfferCard extends StatelessWidget {
     );
   }
 }
+
+/// Mở bottom sheet chọn điểm VieGo; dùng chung cho màn tìm chuyến và trang chủ.
+Future<TransportPlace?> pickTransportPlace(
+  BuildContext context,
+  PlacesRepository places,
+  String title,
+) => showModalBottomSheet<TransportPlace>(
+  context: context,
+  isScrollControlled: true,
+  useSafeArea: true,
+  builder: (_) => _PlacePicker(places: places, title: title),
+);
 
 /// Chọn điểm VieGo (`/locations/shared`) theo tên hoặc địa chỉ.
 class _PlacePicker extends StatefulWidget {

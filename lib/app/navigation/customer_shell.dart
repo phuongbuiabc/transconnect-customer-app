@@ -12,6 +12,10 @@ import '../../features/booking/presentation/controllers/my_bookings_controller.d
 import '../../features/booking/presentation/screens/booking_detail_screen.dart';
 import '../../features/booking/presentation/screens/my_bookings_screen.dart';
 import '../../features/booking/presentation/screens/trip_search_screen.dart';
+import '../../features/booking/presentation/widgets/quick_trip_search.dart';
+import '../../features/booking/presentation/widgets/travel_insights_panel.dart';
+import '../../features/booking/presentation/widgets/upcoming_trip_panel.dart';
+import '../../features/places/models/transport_place.dart';
 import 'package:transconnect_customer_app/features/account/presentation/screens/account_screen.dart';
 import 'package:transconnect_customer_app/shared/widgets/brand.dart';
 import 'package:transconnect_customer_app/shared/widgets/notice.dart';
@@ -128,7 +132,11 @@ class _CustomerShellState extends State<CustomerShell> {
     if (mounted) bookings.load();
   }
 
-  Future<void> findTrips() async {
+  Future<void> findTrips({
+    TransportPlace? from,
+    TransportPlace? to,
+    DateTime? day,
+  }) async {
     final user = widget.api.user;
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
@@ -137,15 +145,44 @@ class _CustomerShellState extends State<CustomerShell> {
           places: placesRepository,
           contactName: user?.fullName ?? '',
           contactPhone: user?.phoneNumber,
+          initialFrom: from,
+          initialTo: to,
+          initialDay: day,
           onBooked: (booking) {
-            setState(() => tab = 2);
+            setState(() => tab = 1);
             openBooking(booking);
           },
         ),
       ),
     );
-    if (mounted && tab == 2) bookings.load();
+    // Trang chủ và "Vé của tôi" đều hiển thị vé sắp đi.
+    if (mounted) bookings.load();
   }
+
+  /// Tra cứu điểm VieGo: chuyển từ tab riêng vào Tài khoản → Cá nhân.
+  Future<void> openPlaces() => Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (_) => Scaffold(
+        appBar: AppBar(title: const Text('Tra cứu bến & điểm đón')),
+        body: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 760),
+              child: ListView(
+                padding: const EdgeInsets.all(20),
+                children: [
+                  PlacesScreen(
+                    controller: places,
+                    onOpenAddresses: openAddresses,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
 
   Future<void> openAddresses() async {
     final controller = LocationsController(
@@ -174,19 +211,18 @@ class _CustomerShellState extends State<CustomerShell> {
       onSelected: (value) => setState(() => tab = value),
       destinations: const [
         NavigationDestination(
-          icon: Icon(Icons.travel_explore),
-          label: 'Địa điểm',
-        ),
-        NavigationDestination(
           icon: Icon(Icons.home_outlined),
-          label: 'Khám phá',
+          selectedIcon: Icon(Icons.home),
+          label: 'Trang chủ',
         ),
         NavigationDestination(
           icon: Icon(Icons.confirmation_number_outlined),
+          selectedIcon: Icon(Icons.confirmation_number),
           label: 'Vé của tôi',
         ),
         NavigationDestination(
           icon: Icon(Icons.person_outline),
+          selectedIcon: Icon(Icons.person),
           label: 'Tài khoản',
         ),
       ],
@@ -223,30 +259,39 @@ class _CustomerShellState extends State<CustomerShell> {
                       'Chưa tải được tài khoản. Hãy kiểm tra kết nối và thử lại.',
                     ),
                   if (tab == 0)
-                    PlacesScreen(
-                      controller: places,
-                      onOpenAddresses: openAddresses,
-                    )
-                  else if (tab == 1)
                     HomeScreen(
                       api: api,
-                      onOpenAccount: () => setState(() => tab = 3),
-                      onFindTrips: findTrips,
+                      onOpenAccount: () => setState(() => tab = 2),
+                      search: QuickTripSearch(
+                        places: placesRepository,
+                        onSearch: (from, to, day) =>
+                            findTrips(from: from, to: to, day: day),
+                      ),
+                      upcoming: UpcomingTripPanel(
+                        controller: bookings,
+                        onOpenAll: () => setState(() => tab = 1),
+                        onOpen: openBooking,
+                      ),
+                      insights: TravelInsightsPanel(
+                        controller: bookings,
+                        places: placesRepository,
+                        onSearch: (from, to, day) =>
+                            findTrips(from: from, to: to, day: day),
+                      ),
                     )
-                  else if (tab == 2)
+                  else if (tab == 1)
                     MyBookingsScreen(
                       controller: bookings,
                       onFindTrips: findTrips,
                       onOpen: openBooking,
                     )
-                  else ...[
-                    TextButton.icon(
-                      onPressed: openAddresses,
-                      icon: const Icon(Icons.location_on_outlined),
-                      label: const Text('Địa chỉ đã lưu'),
+                  else
+                    AccountScreen(
+                      api: api,
+                      onLogout: logout,
+                      onOpenAddresses: openAddresses,
+                      onOpenPlaces: openPlaces,
                     ),
-                    AccountScreen(api: api, onLogout: logout),
-                  ],
                   const SizedBox(height: 24),
                 ],
               ),

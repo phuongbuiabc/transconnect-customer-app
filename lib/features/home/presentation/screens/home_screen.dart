@@ -1,79 +1,84 @@
 import 'package:flutter/material.dart';
-import 'package:transconnect_customer_app/shared/widgets/panel.dart';
-import 'package:transconnect_customer_app/features/home/presentation/widgets/service_card.dart';
 import 'package:transconnect_customer_app/features/auth/presentation/controllers/auth_controller.dart';
 
+/// Trang chủ: lời chào, nhắc xác thực, ô tìm chuyến, chuyến sắp tới, hành trình.
+/// Hai khối nghiệp vụ do app (CustomerShell) compose từ feature booking.
 class HomeScreen extends StatelessWidget {
   final AuthController api;
   final VoidCallback onOpenAccount;
-  final VoidCallback? onFindTrips;
+  final Widget search, upcoming;
+
+  /// Thống kê hành trình + tuyến quen; tự ẩn khi chưa có dữ liệu.
+  final Widget? insights;
   const HomeScreen({
     super.key,
     required this.api,
     required this.onOpenAccount,
-    this.onFindTrips,
+    required this.search,
+    required this.upcoming,
+    this.insights,
   });
+
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text(
-        'Xin chào, ' + (api.user?.fullName ?? 'bạn'),
-        style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
-      ),
-      const SizedBox(height: 16),
-      const SizedBox(height: 8),
-      const Text(
-        'Khám phá dịch vụ',
-        style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
-      ),
-      const SizedBox(height: 8),
-      const Text(
-        'Đặt vé xe khách tuyến cố định đã mở. Các dịch vụ khác đang phát triển.',
-        style: TextStyle(height: 1.5),
-      ),
-      const SizedBox(height: 16),
-      ServiceCard(
-        icon: Icons.directions_bus_outlined,
-        title: 'Xe khách',
-        description:
-            'Tìm chuyến theo điểm đón, điểm xuống và đặt chỗ trên tuyến cố định.',
-        status: 'Đã mở đặt vé',
-        onTap: onFindTrips,
-      ),
-      const ServiceCard(
-        icon: Icons.local_shipping_outlined,
-        title: 'Xe tải chở hàng',
-        description:
-            'Định hướng vận chuyển hàng hóa theo chuyến hoặc ghép tải.',
-      ),
-      const ServiceCard(
-        icon: Icons.airport_shuttle_outlined,
-        title: 'Xe hợp đồng',
-        description:
-            'Định hướng thuê xe trọn chuyến cho gia đình, nhóm và doanh nghiệp.',
-      ),
-      if (!api.verified) ...[
-        const SizedBox(height: 8),
-        Panel(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text(
-                'Hoàn tất tài khoản',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
-              ),
-              const SizedBox(height: 8),
-              const Text('Xác thực email để hoàn tất thông tin đăng ký.'),
-              const SizedBox(height: 16),
-              FilledButton(
-                onPressed: onOpenAccount,
-                child: const Text('Xác thực ngay'),
-              ),
-            ],
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final name = api.user?.fullName.trim() ?? '';
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          name.isEmpty ? 'Xin chào!' : 'Xin chào, $name',
+          style: theme.textTheme.headlineSmall?.copyWith(
+            fontWeight: FontWeight.w700,
           ),
         ),
+        const SizedBox(height: 4),
+        Text('Hôm nay bạn muốn đi đâu?', style: theme.textTheme.bodyLarge),
+        if (!api.verified) ...[
+          const SizedBox(height: 12),
+          _VerifyBanner(onTap: onOpenAccount),
+        ],
+        const SizedBox(height: 20),
+        search,
+        const SizedBox(height: 24),
+        upcoming,
+        if (insights != null) ...[const SizedBox(height: 24), insights!],
+        const SizedBox(height: 24),
+        Text('Dịch vụ khác', style: theme.textTheme.titleMedium),
+        const SizedBox(height: 8),
+        const Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            _ComingSoon(Icons.local_shipping_outlined, 'Xe tải chở hàng'),
+            _ComingSoon(Icons.airport_shuttle_outlined, 'Xe hợp đồng'),
+          ],
+        ),
       ],
-    ],
+    );
+  }
+}
+
+class _VerifyBanner extends StatelessWidget {
+  final VoidCallback onTap;
+  const _VerifyBanner({required this.onTap});
+  @override
+  Widget build(BuildContext context) => Material(
+    color: Theme.of(context).colorScheme.secondaryContainer,
+    borderRadius: BorderRadius.circular(12),
+    child: ListTile(
+      leading: const Icon(Icons.mark_email_unread_outlined),
+      title: const Text('Email chưa xác thực'),
+      trailing: TextButton(onPressed: onTap, child: const Text('Xác thực')),
+    ),
   );
+}
+
+class _ComingSoon extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  const _ComingSoon(this.icon, this.label);
+  @override
+  Widget build(BuildContext context) =>
+      Chip(avatar: Icon(icon, size: 18), label: Text('$label · sắp ra mắt'));
 }

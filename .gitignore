@@ -48,3 +48,6 @@ app.*.map.json
 .impeccable/mocks/
 .taste-skill/
 .ui-artifacts/
+
+# CodeGraph index (local)
+.codegraph/
